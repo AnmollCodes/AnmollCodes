@@ -26,7 +26,7 @@
 <br />
 <img align="right" height="300" width="500" src="https://raw.githubusercontent.com/mikonoid/mikonoid/main/images/gifs/coder3.gif" />
 <p align="center">
-  <h3> I'm 20 years old Software Engineer from Jaipur, Rajasthan, India.</h3>
+  <h3> I'm a Software Engineer from Jaipur, Rajasthan, India.</h3>
 </p>
 
 ### - Learning :
