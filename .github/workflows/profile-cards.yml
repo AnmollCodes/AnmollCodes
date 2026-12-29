@@ -25,6 +25,22 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
+    # AegisAI's tests need real databases.
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_USER: aegisai, POSTGRES_PASSWORD: aegisai_dev, POSTGRES_DB: aegisai_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U aegisai" --health-interval 5s --health-retries 10
+      postgres-staging:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_USER: aegisai, POSTGRES_PASSWORD: staging_pg_pass_8q, POSTGRES_DB: aegisai_staging }
+        ports: ["5433:5432"]
+        options: --health-cmd "pg_isready -U aegisai" --health-interval 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
         with:

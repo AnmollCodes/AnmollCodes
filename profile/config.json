@@ -20,7 +20,7 @@
         "Next.js"
       ],
       "featured": true,
-      "run": "uv venv -q -p 3.12 .v && . .v/bin/activate && uv pip install -q -e \".[dev]\" && pytest -q --junitxml=\"$REPORT\" --continue-on-collection-errors",
+      "run": "uv venv -q -p 3.12 .v && . .v/bin/activate && uv pip install -q torch --index-url https://download.pytorch.org/whl/cpu && uv pip install -q -e \".[dev,training]\" && bash ../../scripts/ci-databases.sh && AEGIS_INTEGRATION_TESTS=1 pytest -q --junitxml=\"$REPORT\"",
       "dir": "services/api"
     },
     {
