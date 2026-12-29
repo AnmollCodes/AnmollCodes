@@ -1,14 +1,14 @@
 {
   "results": {
     "aegisai-platform": {
-      "passed": 1026,
-      "ran": 1069,
-      "commit": "10ddcd4"
+      "passed": 1359,
+      "ran": 1359,
+      "commit": "f1179fd"
     },
     "elevatebox-voice-agent": {
       "passed": 320,
       "ran": 320,
-      "commit": "788fc83"
+      "commit": "26d92ad"
     },
     "PlantMind-Copilot": {
       "passed": 100,

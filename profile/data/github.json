@@ -2,7 +2,7 @@
   "languages": {
     "Python": 5352428,
     "TypeScript": 1846447,
-    "JavaScript": 1073489,
+    "JavaScript": 1068528,
     "Dart": 104849,
     "PHP": 44964,
     "C++": 23398,
@@ -11,7 +11,7 @@
     "Kotlin": 126
   },
   "ci": {
-    "elevatebox-voice-agent": "failure",
+    "elevatebox-voice-agent": "success",
     "PlantMind-Copilot": "success",
     "decimen-optical-transfer": "success",
     "riscv-param-extractor": "success"
