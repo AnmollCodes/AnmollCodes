@@ -1,0 +1,22 @@
+{
+  "languages": {
+    "Python": 5352428,
+    "TypeScript": 1846447,
+    "JavaScript": 1044966,
+    "Dart": 104849,
+    "PHP": 44964,
+    "C++": 23398,
+    "C": 1425,
+    "Swift": 1274,
+    "Kotlin": 126
+  },
+  "ci": {
+    "elevatebox-voice-agent": "failure",
+    "PlantMind-Copilot": "success",
+    "decimen-optical-transfer": "success",
+    "riscv-param-extractor": "success"
+  },
+  "npm": {
+    "@anmollcodes/agent": "0.1.1"
+  }
+}

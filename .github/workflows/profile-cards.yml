@@ -1,0 +1,71 @@
+name: Profile cards
+
+on:
+  schedule:
+    - cron: "17 21 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile-cards.yml"
+      - "profile/**"
+      - "!profile/cards/**"
+      - "!profile/data/**"
+
+permissions: {}
+
+concurrency:
+  group: profile-cards
+
+jobs:
+  # Runs the test suites of all six projects. This job has no write access to anything.
+  suites:
+    name: Run every project's tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -q uv
+      - run: node profile/run-tests.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tests
+          path: profile/data/tests.json
+
+  cards:
+    name: Redraw the cards
+    needs: suites
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: tests
+          path: profile/data
+      - run: npm ci
+      - run: npm run fetch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npm run render
+      - name: Commit if something changed
+        run: |
+          git add README.md profile/cards profile/data
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh profile cards"
+          git pull --rebase
+          git push
