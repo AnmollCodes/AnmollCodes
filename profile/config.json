@@ -6,48 +6,20 @@
   "line": "I build AI agents you can check, and the products around them.",
   "place": "Jaipur, India",
   "status": "graduating 2027, open to roles worldwide",
-  "intro": "I've done five internships across insurance, medical research, retail, education and consulting. I like the whole job: finding the right data, testing what the model says, and shipping something people use.",
+  "intro": "I like building AI that shows its work. If an agent gives you an answer, you should be able to see where it came from. Most of what's below is me trying to make that true.",
   "checkedOn": "29 Dec 2026",
-  "impact": [
-    { "number": "10,000+", "text": "students on the learning platform I helped build at Jackal Tech" },
-    { "number": "#24", "text": "in the world, Meta Hacker Cup 2025, AI track, 9,000+ entrants" },
-    { "number": "60%", "text": "less time to reconcile insurance commissions at Calyb AI" }
-  ],
-  "months": { "from": "2025-03", "to": "2026-12" },
-  "experience": [
-    {
-      "company": "Calyb AI", "role": "AI Engineer Intern, insurance industry in India", "from": "2026-07", "to": "now",
-      "text": "I build AI agents for insurers and brokers, including Jio Insurance Broking. They read messy rate files and return clean data.",
-      "tools": "Gemini, Vertex AI, FastAPI, PostgreSQL"
-    },
-    {
-      "company": "mPragati, IIT Delhi", "role": "Research AI Intern", "from": "2026-05", "to": "2026-07",
-      "text": "Made medical research searchable. Checked 15,000+ data points and cut manual research work by 40%.",
-      "tools": "Python, retrieval, evaluation"
-    },
-    {
-      "company": "Lenskart", "role": "Technology Intern", "from": "2026-01", "to": "2026-03",
-      "text": "Shipped 15+ React components for the online store, and trained a face-shape model that suggests frames.",
-      "tools": "React, Kotlin, PyTorch, OpenCV"
-    },
-    {
-      "company": "Jackal Tech", "role": "Software Engineering Intern", "from": "2025-05", "to": "2025-08",
-      "text": "Built a learning platform used in 20+ schools, with live speech scoring that answers in under 200 ms.",
-      "tools": "Node.js, PostgreSQL, Speech-to-Text"
-    },
-    {
-      "company": "EY GDS", "role": "Software Engineering Intern, AI and data", "from": "2025-03", "to": "2025-05",
-      "text": "Worked on AI search across 50,000+ client PDFs, with 94% retrieval accuracy.",
-      "tools": "LangChain, Azure OpenAI, MongoDB, Redis"
-    }
-  ],
   "projects": [
     {
       "repo": "aegisai-platform",
       "title": "AegisAI",
       "text": "A platform for running AI apps safely. Agents, RAG, guardrails, evals and fine-tuning jobs in one place, with each customer's data kept apart.",
       "language": "Python",
-      "tags": ["FastAPI", "PostgreSQL + pgvector", "Redis", "Next.js"],
+      "tags": [
+        "FastAPI",
+        "PostgreSQL + pgvector",
+        "Redis",
+        "Next.js"
+      ],
       "tests": 1026,
       "ran": 1063,
       "commit": "10ddcd4",
@@ -58,7 +30,11 @@
       "title": "ElevateBox Voice Agent",
       "text": "Phones sales leads in English, Hindi or Telugu, works out how interested they are, and sends a WhatsApp message during the call.",
       "language": "Python",
-      "tags": ["Vapi", "Twilio", "FastAPI"],
+      "tags": [
+        "Vapi",
+        "Twilio",
+        "FastAPI"
+      ],
       "tests": 320,
       "commit": "788fc83"
     },
@@ -67,7 +43,11 @@
       "title": "PlantMind Copilot",
       "text": "Answers plant maintenance questions from manuals, work orders and emails, using vector search and a knowledge graph. It cites its sources.",
       "language": "Python",
-      "tags": ["Neo4j", "ChromaDB", "FastAPI"],
+      "tags": [
+        "Neo4j",
+        "ChromaDB",
+        "FastAPI"
+      ],
       "tests": 100,
       "commit": "4ff8eae"
     },
@@ -76,7 +56,11 @@
       "title": "Decimen Optical Transfer",
       "text": "Sends files from a screen to a camera, with no network. I extended an open-source prototype with encryption, multi-code grids and resume.",
       "language": "TypeScript",
-      "tags": ["AES-256-GCM", "extended fork", "live demo"],
+      "tags": [
+        "AES-256-GCM",
+        "extended fork",
+        "live demo"
+      ],
       "tests": 125,
       "commit": "b8462b8"
     },
@@ -85,7 +69,11 @@
       "title": "RISC-V Param Extractor",
       "text": "Finds the settings a chip spec leaves open to the manufacturer. It drops any value it can't back with an exact quote.",
       "language": "Python",
-      "tags": ["Pydantic", "FastAPI", "89% coverage"],
+      "tags": [
+        "Pydantic",
+        "FastAPI",
+        "89% coverage"
+      ],
       "tests": 35,
       "commit": "776fbcb"
     },
@@ -94,32 +82,199 @@
       "title": "AgentContract",
       "text": "Lets a website publish a signed file that AI agents can verify before they act on it. If the signature is wrong, the agent stops.",
       "language": "TypeScript",
-      "tags": ["Ed25519", "protocol", "on npm"],
+      "tags": [
+        "Ed25519",
+        "protocol",
+        "on npm"
+      ],
       "tests": 7,
       "commit": "95a6fc0",
       "npm": "@anmollcodes/agent"
     }
   ],
   "skills": [
-    { "title": "AI engineering", "text": "agents, RAG, LLM evals, guardrails", "tools": [["Python", "siPython"], ["LangGraph", "siLanggraph"], ["LangChain", "siLangchain"], ["PyTorch", "siPytorch"], ["Gemini", "siGooglegemini"], ["Pydantic", "siPydantic"], ["Neo4j", "siNeo4j"], ["OpenCV", "siOpencv"]] },
-    { "title": "Backend and cloud", "text": "APIs, queues, auth, testing, CI/CD", "tools": [["FastAPI", "siFastapi"], ["Node.js", "siNodedotjs"], ["PostgreSQL", "siPostgresql"], ["Redis", "siRedis"], ["MongoDB", "siMongodb"], ["Docker", "siDocker"], ["Google Cloud", "siGooglecloud"], ["GH Actions", "siGithubactions"]] },
-    { "title": "Full stack", "text": "web, mobile, real time", "tools": [["TypeScript", "siTypescript"], ["JavaScript", "siJavascript"], ["React", "siReact"], ["Next.js", "siNextdotjs"], ["Tailwind", "siTailwindcss"], ["Kotlin", "siKotlin"], ["Flutter", "siFlutter"], ["Vitest", "siVitest"]] }
-  ],
-  "recognition": [
-    { "title": "Stanford Code in Place", "text": "section leader, 2025" },
-    { "title": "Black Hat Asia 2026", "text": "scholar, funded Briefings pass" },
-    { "title": "ACM SIGCOMM 2026", "text": "GeoDiversity travel grant" },
-    { "title": "CavinKare Great Ideas", "text": "won with JalRakshak, a water robot" },
-    { "title": "Samsung Solve for Tomorrow", "text": "top 10 in India" },
-    { "title": "EcoInnovators 2025", "text": "3rd in India, IIT Madras" },
-    { "title": "European Summer of Code", "text": "open source contributor, 2026" },
-    { "title": "Published in IJETA", "text": "AI in data security, 2025" },
-    { "title": "GDG Jaipur", "text": "community organizer" }
+    {
+      "title": "AI engineering",
+      "text": "agents, RAG, LLM evals, guardrails",
+      "tools": [
+        [
+          "Python",
+          "siPython"
+        ],
+        [
+          "LangGraph",
+          "siLanggraph"
+        ],
+        [
+          "LangChain",
+          "siLangchain"
+        ],
+        [
+          "PyTorch",
+          "siPytorch"
+        ],
+        [
+          "Gemini",
+          "siGooglegemini"
+        ],
+        [
+          "Pydantic",
+          "siPydantic"
+        ],
+        [
+          "Neo4j",
+          "siNeo4j"
+        ],
+        [
+          "OpenCV",
+          "siOpencv"
+        ]
+      ]
+    },
+    {
+      "title": "Backend and cloud",
+      "text": "APIs, queues, auth, testing, CI/CD",
+      "tools": [
+        [
+          "FastAPI",
+          "siFastapi"
+        ],
+        [
+          "Node.js",
+          "siNodedotjs"
+        ],
+        [
+          "PostgreSQL",
+          "siPostgresql"
+        ],
+        [
+          "Redis",
+          "siRedis"
+        ],
+        [
+          "MongoDB",
+          "siMongodb"
+        ],
+        [
+          "Docker",
+          "siDocker"
+        ],
+        [
+          "Google Cloud",
+          "siGooglecloud"
+        ],
+        [
+          "GH Actions",
+          "siGithubactions"
+        ]
+      ]
+    },
+    {
+      "title": "Full stack",
+      "text": "web, mobile, real time",
+      "tools": [
+        [
+          "TypeScript",
+          "siTypescript"
+        ],
+        [
+          "JavaScript",
+          "siJavascript"
+        ],
+        [
+          "React",
+          "siReact"
+        ],
+        [
+          "Next.js",
+          "siNextdotjs"
+        ],
+        [
+          "Tailwind",
+          "siTailwindcss"
+        ],
+        [
+          "Vite",
+          "siVite"
+        ],
+        [
+          "Flutter",
+          "siFlutter"
+        ],
+        [
+          "Vitest",
+          "siVitest"
+        ]
+      ]
+    }
   ],
   "links": [
-    { "label": "Email me", "icon": "mail", "url": "mailto:reachoutanmolag@gmail.com" },
-    { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/anmol-agrawal25" },
-    { "label": "Book a call", "icon": "calendar", "url": "https://calendly.com/reachoutanmolag/30min" },
-    { "label": "Live demo", "icon": "play", "url": "https://anmollcodes.github.io/decimen-optical-transfer/" }
+    {
+      "label": "Email me",
+      "icon": "mail",
+      "url": "mailto:reachoutanmolag@gmail.com"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/anmol-agrawal25"
+    },
+    {
+      "label": "Book a call",
+      "icon": "calendar",
+      "url": "https://calendly.com/reachoutanmolag/30min"
+    },
+    {
+      "label": "Live demo",
+      "icon": "play",
+      "url": "https://anmollcodes.github.io/decimen-optical-transfer/"
+    }
+  ],
+  "log": [
+    {
+      "msg": "AI engineer intern at Calyb AI, agents for insurers like Jio Insurance",
+      "short": "AI engineer intern at Calyb AI, agents for insurers",
+      "when": "now"
+    },
+    {
+      "msg": "made medical research searchable at mPragati, IIT Delhi",
+      "when": "2026"
+    },
+    {
+      "msg": "won the CavinKare Great Ideas award for JalRakshak, a water-monitoring boat",
+      "short": "CavinKare award for JalRakshak",
+      "when": "2026"
+    },
+    {
+      "msg": "Black Hat Asia scholar, fully funded Briefings pass",
+      "when": "2026"
+    },
+    {
+      "msg": "ACM SIGCOMM GeoDiversity travel grant",
+      "when": "2026"
+    },
+    {
+      "msg": "published \"Artificial Intelligence in Data Security\" in IJETA 12(6)",
+      "short": "published on AI in data security, IJETA",
+      "when": "2025"
+    },
+    {
+      "msg": "global rank 24 in the Meta Hacker Cup AI track, 9,000+ entrants",
+      "short": "Meta Hacker Cup AI track, rank 24",
+      "when": "2025"
+    },
+    {
+      "msg": "shipped a learning platform at Jackal Tech, 10,000+ students",
+      "when": "2025"
+    },
+    {
+      "msg": "worked on AI search over 50,000+ PDFs at EY GDS",
+      "when": "2025"
+    },
+    {
+      "msg": "init: B.Tech computer science, Anand International College of Engineering",
+      "short": "init: B.Tech computer science",
+      "when": "2023"
+    }
   ]
 }

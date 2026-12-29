@@ -1,5 +1,6 @@
 // Draws every card (light and dark, desktop and mobile) into profile/cards and writes README.md.
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import sharp from 'sharp';
 import subsetFont from 'subset-font';
@@ -21,6 +22,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const n = (x) => +x.toFixed(2);
 const mix = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
 const shade = (ramp, t) => { const p = Math.max(0, Math.min(1, t)) * (ramp.length - 1), i = Math.min(ramp.length - 2, Math.floor(p)); return mix(ramp[i], ramp[i + 1], p - i); };
+const hash = (s) => createHash('sha1').update(s).digest('hex').slice(0, 7);
 const CW = 0.6; // JetBrains Mono: every letter is 0.6em wide
 let seed = 7;
 const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -94,21 +96,6 @@ const glyphs = {
   U: '10001 10001 10001 10001 10001 10001 01110', V: '10001 10001 10001 10001 10001 01010 00100', W: '10001 10001 10001 10101 10101 11011 10001', X: '10001 10001 01010 00100 01010 10001 10001',
   Y: '10001 10001 01010 00100 00100 00100 00100', Z: '11111 00001 00010 00100 01000 10000 11111',
 };
-Object.assign(glyphs, {
-  0: '01110 10001 10011 10101 11001 10001 01110', 1: '010 110 010 010 010 010 111', 2: '01110 10001 00001 00110 01000 10000 11111', 3: '11110 00001 00001 01110 00001 00001 11110', 4: '00010 00110 01010 10010 11111 00010 00010',
-  5: '11111 10000 11110 00001 00001 10001 01110', 6: '01110 10000 10000 11110 10001 10001 01110', 7: '11111 00001 00010 00100 01000 01000 01000', 8: '01110 10001 10001 01110 10001 10001 01110', 9: '01110 10001 10001 01111 00001 00001 01110',
-  ',': '00 00 00 00 00 01 01 10', '+': '000 000 010 111 010 000 000', '#': '01010 01010 11111 01010 11111 01010 01010', '%': '11001 11010 00010 00100 01000 01011 10011',
-});
-// Any word or number in small squares, lit column by column.
-function pixels(k, str, x0, y0, step, fill) {
-  let x = 0, out = '';
-  for (const ch of str) {
-    const rows = glyphs[ch].split(' ');
-    for (let c = 0; c < rows[0].length; c++, x++) out += k.at('in', 0.3 + x * 0.03, k.at('wave', 4 + x * 0.06, cells(rows.flatMap((r, y) => (r[c] === '1' ? [[x0 + x * step, y0 + y * step]] : [])), step * 0.84, fill)));
-    x++;
-  }
-  return out;
-}
 function pixelName(k, t, x0, y0, width) {
   const cols = []; // each column is 7 booleans
   [...cfg.headerName].forEach((ch, i) => {
@@ -148,19 +135,6 @@ const header = (t, dark, m) => m
         + k.text(474, y + 82, 19, cfg.line)
         + k.sq(474, y + 101, 12, t.ramp[3]) + k.text(496, y + 113, 18, `${cfg.place}, ${cfg.status}`, { fill: t.soft });
     });
-
-// ---------- impact: three numbers drawn in squares ----------
-const impactAlt = 'Impact. ' + cfg.impact.map((i) => `${i.number} ${i.text}`).join('. ') + '.';
-const impact = (t, _d, m) => m
-  ? card(640, 40 + cfg.impact.length * 168, t, impactAlt, (k) => cfg.impact.map((it, i) => {
-      const y = 36 + i * 168;
-      return pixels(k, it.number, 34, y, 9, t.hot) + wrap(it.text, 44).map((l, j) => k.text(34, y + 94 + j * 28, 21, l, { fill: t.soft })).join('');
-    }).join(''))
-  : card(1280, 214, t, impactAlt, (k) => cfg.impact.map((it, i) => {
-      const x = 40 + i * 412;
-      return (i ? `<rect x="${x - 24}" y="38" width="2" height="138" fill="${t.line}"/>` : '') + pixels(k, it.number, x, 40, 9, t.hot)
-        + wrap(it.text, 35).map((l, j) => k.text(x, 134 + j * 25, 17.5, l, { fill: t.soft })).join('');
-    }).join(''));
 
 const total = cfg.projects.reduce((a, p) => a + p.tests, 0).toLocaleString('en-US');
 const headingAlt = `Projects. Each green square is one passing test, ${total} in total, run ${cfg.checkedOn}.`;
@@ -209,56 +183,29 @@ const project = (p) => (t, _d, m) => {
     + k.text(760, 170, 20, passed(p), { bold: true, fill: t.pass }) + k.text(1240, 170, 17, proof(p).join(' / '), { fill: t.soft, anchor: 'end' }));
 };
 
-// ---------- experience: one square per month ----------
-const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const mi = (s) => { const [y, mo] = s.split('-').map(Number); return y * 12 + mo - 1; };
-const first = mi(cfg.months.from), last = mi(cfg.months.to), span = last - first + 1;
-const nice = (s) => (s === 'now' ? 'now' : `${MON[mi(s) % 12]} ${Math.floor(mi(s) / 12)}`);
-const expAlt = 'Experience. ' + cfg.experience.map((e) => `${e.company}, ${e.role}, ${nice(e.from)} to ${nice(e.to)}. ${e.text}`).join(' ');
-const experience = (t, _d, m) => {
-  const W = m ? 640 : 1280, left = m ? 34 : 40, right = W - left, max = m ? 42 : 72;
-  const rows = cfg.experience.map((e) => ({ e, lines: wrap(e.text, max) }));
-  const height = (r) => (m ? 150 + r.lines.length * 30 : 104 + r.lines.length * 27);
-  const H = (m ? 104 : 84) + rows.reduce((a, r) => a + height(r), 0) + 6;
-  return card(W, H, t, expAlt, (k) => {
-    let y = m ? 104 : 84, o = k.text(left, m ? 50 : 48, m ? 27 : 24, 'experience', { bold: true });
-    o += m ? k.sq(left, 68, 16, t.ramp[3]) + k.text(left + 26, 83, 20, '= one month of work', { fill: t.soft }) : k.sq(222, 31, 16, t.ramp[3]) + k.text(248, 47, 18, '= one month of work', { fill: t.soft });
-    rows.forEach(({ e, lines }, i) => {
-      const now = e.to === 'now', a = mi(e.from) - first, b = (now ? last : mi(e.to)) - first;
-      const step = m ? 572 / span : 15.4, s = step * 0.84, sx = m ? left : right - span * step + step * 0.16;
-      o += `<rect x="${left}" y="${y}" width="${W - left * 2}" height="2" fill="${t.line}"/>`;
-      const strip = (yy) => {
-        let g = '';
-        for (let c = 0; c < span; c++) g += k.sq(sx + c * step, yy, s, t.slot);
-        for (let c = a; c <= b; c++) g += k.at('pop', i * 0.25 + (c - a) * 0.12, k.sq(sx + c * step, yy, s, now ? t.hot : t.ramp[3]));
-        return g;
-      };
-      const dates = `${nice(e.from)} to ${nice(e.to)}`;
+// ---------- git log ----------
+const logAlt = 'Experience and recognition, newest first. ' + cfg.log.map((l) => `${l.when}: ${l.msg}`).join('. ');
+const log = (t, _d, m) => {
+  const W = m ? 640 : 1280, step = m ? 82 : 48, top = m ? 112 : 104, x = m ? 44 : 52, count = cfg.log.length;
+  return card(W, top + (count - 1) * step + (m ? 62 : 44), t, logAlt, (k) => {
+    let o = k.text(m ? 34 : 40, m ? 52 : 50, m ? 27 : 24, 'experience', { bold: true }) + k.text(m ? 214 : 200, m ? 52 : 49, m ? 20 : 18, 'git log --graph', { fill: t.soft });
+    cfg.log.forEach((l, i) => {
+      const y = top + i * step, first = i === 0, s = m ? 20 : 16;
+      if (i < count - 1) o += k.at('in', i * 0.12, `<rect x="${x - 1.5}" y="${y}" width="3" height="${step}" fill="${t.ramp[2]}"/>`);
+      o += k.at('in', i * 0.12, first ? `<g class="live">${k.sq(x - s / 2 - 3, y - s / 2 - 3, s + 6, t.hot)}</g>${k.sq(x - s / 2 + 2, y - s / 2 + 2, s - 4, t.card)}` : k.sq(x - s / 2, y - s / 2, s, t.ramp[3]));
       if (m) {
-        o += k.text(left, y + 40, 26, e.company, { bold: true }) + k.text(left, y + 70, 19, e.role.length > 48 ? e.role.split(',')[0] : e.role, { fill: t.hot })
-          + lines.map((l, j) => k.text(left, y + 102 + j * 30, 22, l)).join('')
-          + strip(y + 88 + lines.length * 30) + k.text(left, y + 134 + lines.length * 30, 18, dates, { fill: t.soft });
+        const lines = wrap(l.short ?? l.msg, 37);
+        lines.slice(0, 2).forEach((line, j) => { o += k.text(74, y + 8 + j * 28, 23, line); });
+        o += lines[1] ? k.text(606, y + 36, 19, l.when, { fill: t.soft, anchor: 'end' }) : k.text(74, y + 36, 19, l.when, { fill: t.soft });
       } else {
-        o += k.text(left, y + 40, 23, e.company, { bold: true }) + k.text(left + e.company.length * 23 * CW + 18, y + 39, 18, e.role, { fill: t.hot })
-          + lines.map((l, j) => k.text(left, y + 70 + j * 27, 18.5, l)).join('')
-          + k.text(left, y + 71 + lines.length * 27, 17, e.tools, { fill: t.soft })
-          + strip(y + 25) + k.text(right, y + 70, 17, dates, { fill: t.soft, anchor: 'end' });
+        let cx = 82;
+        o += k.text(cx, y + 6, 18, hash(l.msg), { fill: t.soft }); cx += 7 * 18 * CW + 18;
+        if (first) { o += k.text(cx, y + 6, 18, '(HEAD -> main)', { fill: t.hot, bold: true }); cx += 14 * 18 * CW + 14; }
+        o += k.text(cx, y + 6, 19, l.msg) + k.text(1240, y + 6, 18, l.when, { fill: t.soft, anchor: 'end' });
       }
-      y += height({ lines });
     });
     return o;
   });
-};
-
-// ---------- recognition ----------
-const recAlt = 'Recognition. ' + cfg.recognition.map((r) => `${r.title}: ${r.text}`).join('. ') + '.';
-const recognition = (t, _d, m) => {
-  const W = m ? 640 : 1280, per = m ? 1 : 3, left = m ? 34 : 40, cw = (W - left * 2) / per, rh = m ? 72 : 74, top = m ? 88 : 82;
-  return card(W, top + Math.ceil(cfg.recognition.length / per) * rh + 6, t, recAlt, (k) => k.text(left, m ? 50 : 48, m ? 27 : 24, 'recognition', { bold: true })
-    + cfg.recognition.map((r, i) => {
-      const x = left + (i % per) * cw, y = top + Math.floor(i / per) * rh;
-      return k.at('pop', i * 0.18, k.sq(x, y + 3, 16, t.ramp[3])) + k.text(x + 30, y + 17, m ? 23 : 19, r.title, { bold: true }) + k.text(x + 30, y + 44, m ? 20 : 17, r.text, { fill: t.soft });
-    }).join(''));
 };
 
 // ---------- skills and languages ----------
@@ -322,9 +269,9 @@ const footer = (t, _d, m) => {
 };
 
 // ---------- write files ----------
-const cards = { header: [header, headerAlt], impact: [impact, impactAlt], experience: [experience, expAlt], heading: [heading, headingAlt] };
+const cards = { header: [header, headerAlt], heading: [heading, headingAlt] };
 cfg.projects.forEach((p, i) => { cards[`project-${i + 1}`] = [project(p), projectAlt(p), `https://github.com/${cfg.username}/${p.repo}`]; });
-Object.assign(cards, { stack: [stack, stackAlt], recognition: [recognition, recAlt] });
+Object.assign(cards, { log: [log, logAlt], stack: [stack, stackAlt] });
 cfg.links.forEach((l, i) => { cards[`link-${i + 1}`] = [link(l), l.label, l.url, '24%']; });
 cards.footer = [footer, footerAlt];
 
@@ -347,7 +294,7 @@ ${pic('header')}
 
 ${cfg.intro}
 
-${['impact', 'experience', 'heading', ...by('project-'), 'stack', 'recognition'].map(pic).join('\n')}
+${['heading', ...by('project-'), 'log', 'stack'].map(pic).join('\n')}
 <p align="center">
 ${by('link-').map(pic).join('\n')}
 </p>
@@ -358,10 +305,6 @@ ${pic('footer')}
 
 **${cfg.fullName}.** ${cfg.role}. ${cfg.line} ${cfg.place}, ${cfg.status}.
 
-**Experience**
-
-${cfg.experience.map((e) => `- **${e.company}**, ${e.role} (${nice(e.from)} to ${nice(e.to)}). ${e.text} ${e.tools}.`).join('\n')}
-
 **Projects** (tests run on a fresh copy, ${cfg.checkedOn})
 
 ${cfg.projects.map((p) => `- [${p.title}](https://github.com/${cfg.username}/${p.repo}): ${p.text} ${p.language}, ${p.tags.join(', ')}. ${passed(p)} at \`${p.commit}\`.`).join('\n')}
@@ -370,9 +313,9 @@ ${cfg.projects.map((p) => `- [${p.title}](https://github.com/${cfg.username}/${p
 
 ${cfg.skills.map((g) => `- ${g.title}: ${g.text}. ${g.tools.map((x) => x[0]).join(', ')}.`).join('\n')}
 
-**Recognition**
+**Log**
 
-${cfg.recognition.map((r) => `- ${r.title}: ${r.text}`).join('\n')}
+${cfg.log.map((l) => `- ${l.when}: ${l.msg}`).join('\n')}
 
 **Contact:** ${cfg.links.map((l) => `[${l.label}](${l.url})`).join(', ')}
 
