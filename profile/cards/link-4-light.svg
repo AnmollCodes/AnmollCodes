@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 84" width="300" height="84" role="img" aria-label="npm"><title>npm</title><style>@font-face{font-family:J;font-weight:800;src:url(data:font/woff2;base64,d09GMgABAAAAAAMkABAAAAAABoQAAALKAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhQbHhwoBmA/U1RBVEwAPBEICoIgggsLCgABNgIkAwoEIAWEUAcgDAcbTwXInoNxQ19iESX6rm4oA4JWLx++R6jkPPQ/1u/OvIeJRtImRBueSG6RvxWzZJVDUi3BNJJotJW/t8sXyEdH4mYP/jd7/4IScJ1J5+njli5K9n9Zf+HI//tT9WMI8jAiQcpFJya6lsUCsjZQDLKJZ1srSJGLdau56zHmu/IhSVza49JKAZgvEBgICCmEQH8TRbJbvrKsDlxV6ALgz8ZhDz71309gM3jDzVTNrWUqJ/JM94B1+vdjG0VkgaQfgACAtUsBvIcDLKXVeaC0QjQV7O78/gxydr5hKich9JUYyR4z2Z/apcV22HOcMNoNEUZyVISMoQCBhOhTpoL8R5kKkCgYyUFgJEdzgd6qkA6ydOGAd+xe614VgBBdhoAK+qJiO3AMgAoIIeeODvX26DXAgJnN+wFTHy0eEJgps39p3nM/c5cRo9F8PqG36HV108bS8+FD2voU6f3rtZ49tgu8j543Ak5PVahY2sQTSovTIyNnpEkiRXpJ9tbAZkhSQEBSyKamBWHp7AWd6LBOPq+qC7WTq3XCKz7vSFgH2Y/eLuuYjMLyirxaEndPZ4u6quOS8sorChlMx9EbDULBlXBQdCngf+nzhV8AArmkPt28ON3p0/jv6lD+wve77U3A97eb/wwhuVNa6C1B8G0ptwLstT2CvTZyqxYCOXLYobqsr8d6CwBQJAY4o4jaD6+j/4Aw0Tekwf5A0bAF1UJ90Mt4HXhv88URgoHmQh/DBcMQA/X/7YZyx3qICcGsGEYw0iHl64NRCDkQI6VGKjoaWlgJFSwHhaBjZlUOMUPEaqho2BgRKA1UKFY6iBmNgoSCnNwv0goZTXAMSqoSOVLp8Sk7MZwLsehHRfRpFGRVpqlbkCrPy99SFQqip0LCaLLZYFoIxYqGRwvDLKxSSElp6GBaNt0kSIiJlNBVGtflc2D0ulEAIfg8urvveB4A) format("woff2")}
+text{font-family:J,ui-monospace,monospace;font-weight:500;white-space:pre}
+.in{animation:in .5s cubic-bezier(.2,.8,.3,1) both}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop 14s linear infinite both}
+.wave{animation:wave 9s ease-in-out infinite}
+.live{animation:live 2.4s ease-in-out infinite}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}2.5%{opacity:1;transform:scale(1.12)}4%,96%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes wave{0%,9%,100%{opacity:1}4%{opacity:.45}}
+@keyframes live{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><rect x="1" y="1" width="298" height="82" rx="16" fill="#F6F9FD" stroke="#D3DEEE" stroke-width="2"/><g transform="translate(109.2 28) scale(1.17)" fill="#1D56BE"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></g><text x="151.2" y="50" font-size="22" fill="#0B1A33" style="font-weight:800">npm</text></svg>

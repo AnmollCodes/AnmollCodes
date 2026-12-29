@@ -1,0 +1,72 @@
+{
+  "username": "AnmollCodes",
+  "fullName": "Anmol Agarwal",
+  "headerName": "ANMOL",
+  "role": "AI engineer. I build agents that show their evidence.",
+  "place": "Jaipur, India",
+  "status": "graduating May 2027, open to roles worldwide",
+  "intro": "I'm Anmol, a final-year computer science student in Jaipur. I work on AI agents, retrieval and the backends behind them, and I care most about one thing: can you check what the agent told you?",
+  "checkedOn": "29 Dec 2026",
+  "projects": [
+    {
+      "repo": "riscv-param-extractor",
+      "title": "riscv-param-extractor",
+      "text": "Finds the settings a RISC-V chip spec leaves open to the manufacturer. If a value has no exact quote behind it, the code drops it.",
+      "language": "Python",
+      "tags": ["Pydantic", "FastAPI", "two-pass LLM check"],
+      "tests": 35,
+      "commit": "776fbcb",
+      "note": "89% coverage"
+    },
+    {
+      "repo": "PlantMind-Copilot",
+      "title": "PlantMind Copilot",
+      "text": "Answers plant maintenance questions from manuals, work orders and emails. It searches by meaning and through a Neo4j graph, then cites its sources.",
+      "language": "Python",
+      "tags": ["Neo4j", "ChromaDB", "hybrid RAG"],
+      "tests": 100,
+      "commit": "4ff8eae"
+    },
+    {
+      "repo": "decimen-optical-transfer",
+      "title": "Decimen Optical Transfer",
+      "text": "Sends files from a screen to a camera, with no network. I extended an open-source prototype with encryption, multi-code grids and resume.",
+      "language": "TypeScript",
+      "tags": ["AES-256-GCM", "extended fork", "live demo"],
+      "tests": 125,
+      "commit": "b8462b8"
+    },
+    {
+      "repo": "agentcontract",
+      "title": "AgentContract",
+      "text": "Lets a website publish a signed file that AI agents can verify before they act on it. If the signature is wrong, the agent stops.",
+      "language": "TypeScript",
+      "tags": ["Ed25519", "protocol", "on npm"],
+      "tests": 7,
+      "commit": "95a6fc0",
+      "npm": "@anmollcodes/agent"
+    }
+  ],
+  "log": [
+    { "msg": "AI team intern at Calyb AI, agents for insurance operations", "when": "now" },
+    { "msg": "AI team intern at mPragati, IIT Delhi's MedTech centre", "when": "2026" },
+    { "msg": "won the CavinKare Great Ideas award for JalRakshak, a water-monitoring boat", "short": "CavinKare award for JalRakshak", "when": "2026" },
+    { "msg": "Black Hat Asia scholar, fully funded Briefings pass", "when": "2026" },
+    { "msg": "ACM SIGCOMM GeoDiversity travel grant", "when": "2026" },
+    { "msg": "global rank 24 in the Meta Hacker Cup AI track, 9,000+ entrants", "short": "Meta Hacker Cup AI track, rank 24", "when": "2025" },
+    { "msg": "published \"Artificial Intelligence in Data Security\" in IJETA 12(6)", "short": "published on AI in data security, IJETA", "when": "2025" },
+    { "msg": "init: B.Tech computer science, Anand International College of Engineering", "short": "init: B.Tech computer science", "when": "2023" }
+  ],
+  "stack": [
+    ["Python", "siPython"], ["TypeScript", "siTypescript"], ["LangChain", "siLangchain"], ["LangGraph", "siLanggraph"],
+    ["FastAPI", "siFastapi"], ["Pydantic", "siPydantic"], ["PostgreSQL", "siPostgresql"], ["Neo4j", "siNeo4j"],
+    ["React", "siReact"], ["Next.js", "siNextdotjs"], ["Node.js", "siNodedotjs"], ["Docker", "siDocker"],
+    ["Google Cloud", "siGooglecloud"], ["GH Actions", "siGithubactions"], ["pytest", "siPytest"], ["Vitest", "siVitest"]
+  ],
+  "links": [
+    { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/anmol-agrawal25" },
+    { "label": "Book a call", "icon": "calendar", "url": "https://calendly.com/reachoutanmolag/30min" },
+    { "label": "Live demo", "icon": "play", "url": "https://anmollcodes.github.io/decimen-optical-transfer/" },
+    { "label": "npm", "icon": "siNpm", "url": "https://www.npmjs.com/package/@anmollcodes/agent" }
+  ]
+}
