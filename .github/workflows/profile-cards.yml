@@ -2,30 +2,59 @@ name: Profile cards
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 21 * * *"
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, profile-2027]
     paths:
+      - ".github/workflows/profile-cards.yml"
       - "profile/**"
       - "!profile/cards/**"
       - "!profile/data/**"
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: profile-cards
 
 jobs:
-  cards:
+  # Runs the test suites of all six projects. This job has no write access to anything.
+  suites:
+    name: Run every project's tests
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -q uv
+      - run: node profile/run-tests.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tests
+          path: profile/data/tests.json
+
+  cards:
+    name: Redraw the cards
+    needs: suites
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: tests
+          path: profile/data
       - run: npm ci
       - run: npm run fetch
         env:

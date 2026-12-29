@@ -1,0 +1,35 @@
+{
+  "results": {
+    "aegisai-platform": {
+      "passed": 1026,
+      "ran": 1069,
+      "commit": "10ddcd4"
+    },
+    "elevatebox-voice-agent": {
+      "passed": 320,
+      "ran": 320,
+      "commit": "788fc83"
+    },
+    "PlantMind-Copilot": {
+      "passed": 100,
+      "ran": 100,
+      "commit": "4ff8eae"
+    },
+    "decimen-optical-transfer": {
+      "passed": 125,
+      "ran": 125,
+      "commit": "b8462b8"
+    },
+    "riscv-param-extractor": {
+      "passed": 35,
+      "ran": 35,
+      "commit": "776fbcb"
+    },
+    "agentcontract": {
+      "passed": 7,
+      "ran": 7,
+      "commit": "95a6fc0"
+    }
+  },
+  "date": "2026-12-29"
+}

@@ -9,6 +9,13 @@ import * as icons from 'simple-icons';
 const here = (p) => new URL(p, import.meta.url);
 const cfg = JSON.parse(await readFile(here('./config.json')));
 const data = JSON.parse(await readFile(here('./data/github.json')));
+// Test counts come only from the last real run (profile/run-tests.mjs).
+const suite = JSON.parse(await readFile(here('./data/tests.json')));
+for (const p of cfg.projects) {
+  const { passed: tests, ran, commit } = suite.results[p.repo];
+  Object.assign(p, { tests, commit, ran: ran === tests ? undefined : ran });
+}
+cfg.checkedOn = new Date(suite.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const require = createRequire(import.meta.url);
 const fontFile = (w) => readFile(require.resolve(`@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff2`));
 const fonts = { 500: await fontFile(500), 800: await fontFile(800) };
@@ -137,10 +144,10 @@ const header = (t, dark, m) => m
     });
 
 const total = cfg.projects.reduce((a, p) => a + p.tests, 0).toLocaleString('en-US');
-const headingAlt = `Projects. Each green square is one passing test, ${total} in total, run ${cfg.checkedOn}.`;
+const headingAlt = `Projects. Each green square is one passing test, ${total} in total. GitHub Actions ran them on ${cfg.checkedOn}. Click to see the run.`;
 const heading = (t, _d, m) => m
-  ? card(640, 104, t, headingAlt, (k) => k.text(34, 46, 27, 'projects', { bold: true }) + k.sq(34, 66, 18, t.pass) + k.text(62, 82, 21, `= one passing test. ${total} in total`, { fill: t.soft }))
-  : card(1280, 72, t, headingAlt, (k) => k.text(40, 45, 24, 'projects', { bold: true }) + k.sq(196, 28, 18, t.pass) + k.text(224, 44, 18, `= one passing test. ${total} in total, on a fresh copy, ${cfg.checkedOn}`, { fill: t.soft }));
+  ? card(640, 132, t, headingAlt, (k) => k.text(34, 46, 27, 'projects', { bold: true }) + k.sq(34, 66, 18, t.pass) + k.text(62, 82, 21, `= one passing test, ${total} in total`, { fill: t.soft }) + k.text(34, 112, 19, `run by GitHub Actions, ${cfg.checkedOn}`, { fill: t.hot }))
+  : card(1280, 72, t, headingAlt, (k) => k.text(40, 45, 24, 'projects', { bold: true }) + k.sq(196, 28, 18, t.pass) + k.text(224, 44, 18, `= one passing test, ${total} in total`, { fill: t.soft }) + k.text(1240, 44, 18, `run by GitHub Actions, ${cfg.checkedOn}, see the log`, { fill: t.hot, anchor: 'end' }));
 
 // ---------- project rows: the same square size on every card, so the amounts compare fairly ----------
 const CELL = 12;
@@ -269,7 +276,7 @@ const footer = (t, _d, m) => {
 };
 
 // ---------- write files ----------
-const cards = { header: [header, headerAlt], heading: [heading, headingAlt] };
+const cards = { header: [header, headerAlt], heading: [heading, headingAlt, `https://github.com/${cfg.username}/${cfg.username}/actions/workflows/profile-cards.yml`] };
 cfg.projects.forEach((p, i) => { cards[`project-${i + 1}`] = [project(p), projectAlt(p), `https://github.com/${cfg.username}/${p.repo}`]; });
 Object.assign(cards, { log: [log, logAlt], stack: [stack, stackAlt] });
 cfg.links.forEach((l, i) => { cards[`link-${i + 1}`] = [link(l), l.label, l.url, '24%']; });
@@ -305,7 +312,7 @@ ${pic('footer')}
 
 **${cfg.fullName}.** ${cfg.role}. ${cfg.line} ${cfg.place}, ${cfg.status}.
 
-**Projects** (tests run on a fresh copy, ${cfg.checkedOn})
+**Projects** (tests run by GitHub Actions, ${cfg.checkedOn})
 
 ${cfg.projects.map((p) => `- [${p.title}](https://github.com/${cfg.username}/${p.repo}): ${p.text} ${p.language}, ${p.tags.join(', ')}. ${passed(p)} at \`${p.commit}\`.`).join('\n')}
 

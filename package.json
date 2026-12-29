@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "fetch": "node profile/fetch.mjs",
-    "render": "node profile/render.mjs"
+    "render": "node profile/render.mjs",
+    "test-projects": "node profile/run-tests.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "6.0.1",

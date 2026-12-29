@@ -7,7 +7,6 @@
   "place": "Jaipur, India",
   "status": "graduating 2027, open to roles worldwide",
   "intro": "I like building AI that shows its work. If an agent gives you an answer, you should be able to see where it came from. Most of what's below is me trying to make that true.",
-  "checkedOn": "29 Dec 2026",
   "projects": [
     {
       "repo": "aegisai-platform",
@@ -20,10 +19,9 @@
         "Redis",
         "Next.js"
       ],
-      "tests": 1026,
-      "ran": 1063,
-      "commit": "10ddcd4",
-      "featured": true
+      "featured": true,
+      "run": "uv venv -q -p 3.12 .v && . .v/bin/activate && uv pip install -q -e \".[dev]\" && pytest -q --junitxml=\"$REPORT\" --continue-on-collection-errors",
+      "dir": "services/api"
     },
     {
       "repo": "elevatebox-voice-agent",
@@ -35,8 +33,7 @@
         "Twilio",
         "FastAPI"
       ],
-      "tests": 320,
-      "commit": "788fc83"
+      "run": "uv venv -q -p 3.12 .v && . .v/bin/activate && uv pip install -q -r requirements.txt -r requirements-dev.txt && pytest -q --junitxml=\"$REPORT\""
     },
     {
       "repo": "PlantMind-Copilot",
@@ -48,8 +45,7 @@
         "ChromaDB",
         "FastAPI"
       ],
-      "tests": 100,
-      "commit": "4ff8eae"
+      "run": "uv venv -q -p 3.12 .v && . .v/bin/activate && uv pip install -q -r requirements.txt pytest && pytest -q --junitxml=\"$REPORT\" tests/test_core_logic.py"
     },
     {
       "repo": "decimen-optical-transfer",
@@ -61,8 +57,7 @@
         "extended fork",
         "live demo"
       ],
-      "tests": 125,
-      "commit": "b8462b8"
+      "run": "npm ci --silent && npx vitest run --reporter=junit --outputFile=\"$REPORT\""
     },
     {
       "repo": "riscv-param-extractor",
@@ -74,8 +69,7 @@
         "FastAPI",
         "89% coverage"
       ],
-      "tests": 35,
-      "commit": "776fbcb"
+      "run": "uv venv -q -p 3.12 .v && . .v/bin/activate && uv pip install -q -e \".[dev]\" && pytest -q --junitxml=\"$REPORT\""
     },
     {
       "repo": "agentcontract",
@@ -87,9 +81,8 @@
         "protocol",
         "on npm"
       ],
-      "tests": 7,
-      "commit": "95a6fc0",
-      "npm": "@anmollcodes/agent"
+      "npm": "@anmollcodes/agent",
+      "run": "npm ci --silent && (npm run build || true) && node --test --test-reporter=junit --test-reporter-destination=\"$REPORT\" tests/*.test.js"
     }
   ],
   "skills": [
@@ -232,8 +225,8 @@
   ],
   "log": [
     {
-      "msg": "AI engineer intern at Calyb AI, agents for insurers like Jio Insurance",
-      "short": "AI engineer intern at Calyb AI, agents for insurers",
+      "msg": "AI engineer intern at Calyb AI, agents for Jio Insurance and Policybazaar",
+      "short": "AI engineer intern at Calyb AI, agents for Jio Insurance, Policybazaar",
       "when": "now"
     },
     {
@@ -268,7 +261,7 @@
       "when": "2025"
     },
     {
-      "msg": "worked on AI search over 50,000+ PDFs at EY GDS",
+      "msg": "AI search over 50,000+ PDFs at EY GDS, 94% retrieval accuracy",
       "when": "2025"
     },
     {
