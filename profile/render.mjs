@@ -160,7 +160,7 @@ function tests(k, t, p, x0, y0, cols, minRows = 0) {
   }
   return cells(base, s, t.slot) + waves.map((w, i) => k.at('pop', i * 0.05, cells(w, s, t.pass))).join('');
 }
-const passed = (p) => (p.ran ? `${p.tests.toLocaleString('en-US')} of ${p.ran.toLocaleString('en-US')} tests passed` : `${p.tests} tests passed`);
+const passed = (p) => (p.ran ? `${p.tests.toLocaleString('en-US')} of ${p.ran.toLocaleString('en-US')} tests passed` : `${p.tests.toLocaleString('en-US')} tests passed`);
 const proof = (p) => [`commit ${p.commit}`, data.ci[p.repo] === 'success' ? 'CI passing' : '', data.npm[p.npm] ? `npm v${data.npm[p.npm]}` : ''].filter(Boolean);
 const projectAlt = (p) => `${p.title}: ${p.text} ${p.language}, ${p.tags.join(', ')}. ${passed(p)} at commit ${p.commit}.`;
 const project = (p) => (t, _d, m) => {
