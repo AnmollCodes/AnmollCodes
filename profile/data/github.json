@@ -11,6 +11,7 @@
     "Kotlin": 126
   },
   "ci": {
+    "aegisai-platform": "success",
     "elevatebox-voice-agent": "success",
     "PlantMind-Copilot": "success",
     "decimen-optical-transfer": "success",
